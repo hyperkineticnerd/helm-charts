@@ -9,6 +9,7 @@ metadata:
   generateName: {{ printf "annot-%s-%s-" ($resource | replace "/" "" | replace "." "" | lower | trunc 10 ) ( $key | replace "/" "" | replace "." "" | lower | trunc 10 ) | trunc 30 }}
   namespace: {{ printf "%s-%s" $.Release.Namespace $.Release.Name }}
   annotations:
+    argocd.argoproj.io/hook: PostSync
     helm.sh/hook: post-install,post-upgrade
     helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
     helm.sh/hook-weight: "30"
